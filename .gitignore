@@ -1,0 +1,6 @@
+*.o
+*.d
+http_server
+http_tests
+http_integration_tests
+build/
