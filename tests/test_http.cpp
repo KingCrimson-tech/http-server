@@ -1,6 +1,7 @@
 #include "config.hpp"
 #include "http.hpp"
 #include "parser.hpp"
+#include "router.hpp"
 
 #include <cstdlib>
 #include <filesystem>
@@ -179,6 +180,81 @@ void test_http_helpers() {
     CHECK(head.ends_with("\r\n\r\n"));
 }
 
+void test_router() {
+    http::Config cfg = small_config();
+    cfg.static_dir = "public";
+    http::Router router(cfg);
+
+    http::Request req;
+    req.method = "GET";
+    req.path = "/";
+    auto res = router.route(req);
+    CHECK(res.status == 200);
+    CHECK(res.body.find("Raw HTTP Server") != std::string::npos);
+
+    req.path = "/json";
+    res = router.route(req);
+    CHECK(res.status == 200);
+    CHECK(res.body.find("\"message\"") != std::string::npos);
+
+    req.method = "POST";
+    res = router.route(req);
+    CHECK(res.status == 405);
+    CHECK(res.headers.back().first == "Allow");
+
+    req.method = "POST";
+    req.path = "/echo";
+    req.body = "hello \"world\"";
+    res = router.route(req);
+    CHECK(res.status == 200);
+    CHECK(res.body.find("\\\"world\\\"") != std::string::npos);
+
+    req.method = "GET";
+    req.path = "/nope";
+    res = router.route(req);
+    CHECK(res.status == 404);
+
+    req.path = "/static/index.html";
+    res = router.route(req);
+    CHECK(res.status == 200);
+    CHECK(res.body.find("Served from disk") != std::string::npos);
+    CHECK(res.headers[0].second == "text/html; charset=utf-8");
+
+    req.path = "/static/style.css";
+    res = router.route(req);
+    CHECK(res.status == 200);
+    CHECK(res.headers[0].second == "text/css; charset=utf-8");
+
+    req.path = "/static";
+    res = router.route(req);
+    CHECK(res.status == 200);
+
+    req.path = "/static/../config.hpp";
+    res = router.route(req);
+    CHECK(res.status == 403);
+
+    req.path = "/static/%2e%2e/config.hpp";
+    res = router.route(req);
+    CHECK(res.status == 403);
+
+    req.path = "/static/%2fetc%2fpasswd";
+    res = router.route(req);
+    CHECK(res.status == 403);
+
+    req.path = "/static/%ZZ";
+    res = router.route(req);
+    CHECK(res.status == 400);
+
+    req.path = "/static/missing.txt";
+    res = router.route(req);
+    CHECK(res.status == 404);
+
+    req.method = "POST";
+    req.path = "/static/index.html";
+    res = router.route(req);
+    CHECK(res.status == 405);
+}
+
 }  // namespace
 
 int main() {
@@ -189,6 +265,7 @@ int main() {
     test_parser_errors();
     test_parser_header_folding();
     test_http_helpers();
+    test_router();
 
     std::cout << "checks: " << checks << ", failures: " << failures << '\n';
     return failures == 0 ? 0 : 1;
