@@ -2,7 +2,7 @@ CXX ?= g++
 CXXFLAGS ?= -std=c++20 -O2 -Wall -Wextra -Wpedantic -Werror -pthread
 LDFLAGS ?= -pthread
 
-CORE_SRCS := src/config.cpp src/http.cpp src/parser.cpp src/router.cpp
+CORE_SRCS := src/config.cpp src/http.cpp src/parser.cpp src/router.cpp src/server.cpp
 CORE_OBJS := $(CORE_SRCS:.cpp=.o)
 
 .PHONY: all test clean

@@ -10,6 +10,7 @@ add_library(http_core STATIC
     src/http.cpp
     src/parser.cpp
     src/router.cpp
+    src/server.cpp
 )
 target_include_directories(http_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_compile_options(http_core PRIVATE -Wall -Wextra -Wpedantic -Werror -O2)
