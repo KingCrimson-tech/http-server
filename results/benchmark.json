@@ -1,0 +1,365 @@
+{
+  "system": "Date: 2026-12-23T07:49:18.318Z\nNode: v24.19.0\ng++: g++ (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)\nCPU: AMD Ryzen 5 5600H with Radeon Graphics (12 logical cores)\nRAM: 14.9 GiB\nOS: linux 7.3.10-300.fc45.x86_64\nDuration: 3s/run, 0.5s warm-up, 2 reps (median)\nC++ reactor threads (cpp): 1, (cpp-multi): 12",
+  "results": [
+    {
+      "server": "cpp",
+      "route": "/json",
+      "connections": 10,
+      "m": {
+        "throughput": 54459,
+        "p50": 1,
+        "p99": 5,
+        "max": 8,
+        "avg": 1.14,
+        "errors": 0,
+        "non2xx": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "server": "cpp-multi",
+      "route": "/json",
+      "connections": 10,
+      "m": {
+        "throughput": 53531,
+        "p50": 1,
+        "p99": 5,
+        "max": 6,
+        "avg": 1.14,
+        "errors": 0,
+        "non2xx": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "server": "from-scratch",
+      "route": "/json",
+      "connections": 10,
+      "m": {
+        "throughput": 39867,
+        "p50": 1,
+        "p99": 5,
+        "max": 6,
+        "avg": 1.16,
+        "errors": 0,
+        "non2xx": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "server": "node:http",
+      "route": "/json",
+      "connections": 10,
+      "m": {
+        "throughput": 31640,
+        "p50": 0,
+        "p99": 0,
+        "max": 1,
+        "avg": 0.01,
+        "errors": 0,
+        "non2xx": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "server": "cpp",
+      "route": "/json",
+      "connections": 100,
+      "m": {
+        "throughput": 54192,
+        "p50": 1,
+        "p99": 4,
+        "max": 12,
+        "avg": 1.86,
+        "errors": 0,
+        "non2xx": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "server": "cpp-multi",
+      "route": "/json",
+      "connections": 100,
+      "m": {
+        "throughput": 53669,
+        "p50": 1,
+        "p99": 4,
+        "max": 12,
+        "avg": 1.92,
+        "errors": 0,
+        "non2xx": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "server": "from-scratch",
+      "route": "/json",
+      "connections": 100,
+      "m": {
+        "throughput": 40272,
+        "p50": 2,
+        "p99": 5,
+        "max": 102,
+        "avg": 2.49,
+        "errors": 0,
+        "non2xx": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "server": "node:http",
+      "route": "/json",
+      "connections": 100,
+      "m": {
+        "throughput": 31960,
+        "p50": 3,
+        "p99": 3,
+        "max": 13,
+        "avg": 2.95,
+        "errors": 0,
+        "non2xx": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "server": "cpp",
+      "route": "/json",
+      "connections": 200,
+      "m": {
+        "throughput": 52997,
+        "p50": 3,
+        "p99": 5,
+        "max": 17,
+        "avg": 3.26,
+        "errors": 0,
+        "non2xx": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "server": "cpp-multi",
+      "route": "/json",
+      "connections": 200,
+      "m": {
+        "throughput": 52923,
+        "p50": 3,
+        "p99": 5,
+        "max": 15,
+        "avg": 3.3,
+        "errors": 0,
+        "non2xx": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "server": "from-scratch",
+      "route": "/json",
+      "connections": 200,
+      "m": {
+        "throughput": 38331,
+        "p50": 5,
+        "p99": 7,
+        "max": 461,
+        "avg": 4.88,
+        "errors": 0,
+        "non2xx": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "server": "node:http",
+      "route": "/json",
+      "connections": 200,
+      "m": {
+        "throughput": 30456,
+        "p50": 6,
+        "p99": 8,
+        "max": 17,
+        "avg": 6.3,
+        "errors": 0,
+        "non2xx": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "server": "cpp",
+      "route": "/static/index.html",
+      "connections": 10,
+      "m": {
+        "throughput": 41360,
+        "p50": 1,
+        "p99": 5,
+        "max": 5,
+        "avg": 1.14,
+        "errors": 0,
+        "non2xx": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "server": "cpp-multi",
+      "route": "/static/index.html",
+      "connections": 10,
+      "m": {
+        "throughput": 50576,
+        "p50": 1,
+        "p99": 4,
+        "max": 6,
+        "avg": 1.14,
+        "errors": 0,
+        "non2xx": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "server": "from-scratch",
+      "route": "/static/index.html",
+      "connections": 10,
+      "m": {
+        "throughput": 13052,
+        "p50": 1,
+        "p99": 5,
+        "max": 8,
+        "avg": 1.37,
+        "errors": 0,
+        "non2xx": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "server": "node:http",
+      "route": "/static/index.html",
+      "connections": 10,
+      "m": {
+        "throughput": 17544,
+        "p50": 0,
+        "p99": 1,
+        "max": 4,
+        "avg": 0.06,
+        "errors": 0,
+        "non2xx": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "server": "cpp",
+      "route": "/static/index.html",
+      "connections": 100,
+      "m": {
+        "throughput": 41104,
+        "p50": 2,
+        "p99": 5,
+        "max": 13,
+        "avg": 2.43,
+        "errors": 0,
+        "non2xx": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "server": "cpp-multi",
+      "route": "/static/index.html",
+      "connections": 100,
+      "m": {
+        "throughput": 50085,
+        "p50": 2,
+        "p99": 5,
+        "max": 12,
+        "avg": 2.23,
+        "errors": 0,
+        "non2xx": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "server": "from-scratch",
+      "route": "/static/index.html",
+      "connections": 100,
+      "m": {
+        "throughput": 14703,
+        "p50": 6,
+        "p99": 10,
+        "max": 82,
+        "avg": 6.24,
+        "errors": 0,
+        "non2xx": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "server": "node:http",
+      "route": "/static/index.html",
+      "connections": 100,
+      "m": {
+        "throughput": 18323,
+        "p50": 4,
+        "p99": 9,
+        "max": 24,
+        "avg": 4.95,
+        "errors": 0,
+        "non2xx": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "server": "cpp",
+      "route": "/static/index.html",
+      "connections": 200,
+      "m": {
+        "throughput": 41040,
+        "p50": 4,
+        "p99": 7,
+        "max": 16,
+        "avg": 4.29,
+        "errors": 0,
+        "non2xx": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "server": "cpp-multi",
+      "route": "/static/index.html",
+      "connections": 200,
+      "m": {
+        "throughput": 48539,
+        "p50": 4,
+        "p99": 5,
+        "max": 17,
+        "avg": 3.69,
+        "errors": 0,
+        "non2xx": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "server": "from-scratch",
+      "route": "/static/index.html",
+      "connections": 200,
+      "m": {
+        "throughput": 14047,
+        "p50": 13,
+        "p99": 20,
+        "max": 381,
+        "avg": 13.77,
+        "errors": 0,
+        "non2xx": 0,
+        "timeouts": 0
+      }
+    },
+    {
+      "server": "node:http",
+      "route": "/static/index.html",
+      "connections": 200,
+      "m": {
+        "throughput": 16349,
+        "p50": 14,
+        "p99": 24,
+        "max": 31,
+        "avg": 14.4,
+        "errors": 0,
+        "non2xx": 0,
+        "timeouts": 0
+      }
+    }
+  ]
+}
