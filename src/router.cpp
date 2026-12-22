@@ -73,16 +73,34 @@ bool path_is_within(const fs::path& root, const fs::path& target) {
 
 }  // namespace
 
-std::atomic<std::uint64_t>& Router::total_requests() {
-    static std::atomic<std::uint64_t> counter{0};
-    return counter;
+namespace {
+constexpr std::size_t kMaxCounters = 64;
+std::array<std::atomic<std::uint64_t>, kMaxCounters>& reactor_counters() {
+    static std::array<std::atomic<std::uint64_t>, kMaxCounters> counters{};
+    return counters;
+}
+}  // namespace
+
+std::uint64_t Router::total_requests() {
+    std::uint64_t sum = 0;
+    for (const auto& counter : reactor_counters()) {
+        sum += counter.load(std::memory_order_relaxed);
+    }
+    return sum;
 }
 
-Router::Router(const Config& cfg)
-    : cfg_(cfg), start_(std::chrono::steady_clock::now()) {}
+Router::Router(const Config& cfg, int reactor_index)
+    : cfg_(cfg), reactor_index_(reactor_index),
+      static_root_([&] {
+          std::error_code ec;
+          return fs::weakly_canonical(fs::path(cfg.static_dir), ec).string();
+      }()),
+      start_(std::chrono::steady_clock::now()) {}
+
 
 Response Router::route(const Request& req) {
-    total_requests().fetch_add(1, std::memory_order_relaxed);
+    reactor_counters()[static_cast<std::size_t>(reactor_index_) % kMaxCounters]
+        .fetch_add(1, std::memory_order_relaxed);
     const std::string_view path = req.path;
     const std::string_view method = req.method;
     const bool is_get_or_head = (method == "GET" || method == "HEAD");
@@ -119,7 +137,7 @@ Response Router::route(const Request& req) {
         if (!is_get_or_head) return method_not_allowed("GET, HEAD");
         const auto uptime = std::chrono::duration_cast<std::chrono::seconds>(
             std::chrono::steady_clock::now() - start_).count();
-        return make_json("{\"requests\":" + std::to_string(total_requests().load()) +
+        return make_json("{\"requests\":" + std::to_string(total_requests()) +
                          ",\"uptimeSeconds\":" + std::to_string(uptime) +
                          ",\"threads\":" + std::to_string(cfg_.threads) + "}");
     }
@@ -200,8 +218,7 @@ Response Router::serve_static(const Request& req) {
     }
 
     std::error_code ec;
-    const fs::path root = fs::weakly_canonical(fs::path(cfg_.static_dir), ec);
-    if (ec) return error_response(404, "File not found");
+    const fs::path root(static_root_);
 
     fs::path target = (root / decoded).lexically_normal();
     if (!path_is_within(root, target)) {

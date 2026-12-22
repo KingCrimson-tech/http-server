@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <atomic>
 #include <chrono>
 #include <cstdint>
@@ -18,12 +19,12 @@ namespace http {
  */
 class Router {
 public:
-    explicit Router(const Config& cfg);
+    explicit Router(const Config& cfg, int reactor_index = 0);
 
     Response route(const Request& req);
 
-    // Shared request counter for /metrics.
-    static std::atomic<std::uint64_t>& total_requests();
+    // Sum of per-reactor counters for /metrics.
+    static std::uint64_t total_requests();
 
 private:
     struct CachedFile {
@@ -33,6 +34,8 @@ private:
     };
 
     Config cfg_;
+    int reactor_index_ = 0;
+    std::string static_root_;
     std::chrono::steady_clock::time_point start_;
     std::unordered_map<std::string, CachedFile> file_cache_;
 

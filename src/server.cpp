@@ -120,7 +120,7 @@ int Server::run() {
 }
 
 void Server::reactor_loop(int index) {
-    Router router(cfg_);
+    Router router(cfg_, index);
     const int listen_fd = create_listener(cfg_);
     if (listen_fd < 0) {
         stopping_.store(true, std::memory_order_release);
@@ -168,6 +168,9 @@ void Server::reactor_loop(int index) {
             const int fd = events[i].data.fd;
             const std::uint32_t ev = events[i].events;
             if (fd == shutdown_fd_) {
+                std::uint64_t wakeup = 0;
+                const ssize_t ignored = ::read(shutdown_fd_, &wakeup, sizeof(wakeup));
+                (void)ignored;
                 continue;
             }
             if (fd == listen_fd) {
