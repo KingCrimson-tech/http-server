@@ -81,21 +81,7 @@ shutdown.
 
 ## Benchmark
 
-Uses `autocannon` from the sibling `../http-server-js-raw` project for an
-apples-to-apples comparison against the Node.js from-scratch server and
-`node:http`:
-
-```bash
-node bench/bench.mjs
-# shorter run:
-DURATION_MS=3000 WARMUP_MS=500 REPS=2 node bench/bench.mjs
-```
-
-See `results/benchmark.md` for the full table (throughput, p50/p99 latency,
-errors across 10/100/200 connections on `/json` and `/static/index.html`).
-
-## Resume line
-
-> - Built an **HTTP/1.1 server from scratch in C++20** on POSIX TCP sockets using `epoll` per reactor thread with `SO_REUSEPORT`, implementing the request parser, response writer, and router without any web framework.
-> - Implemented a **streaming request parser** that handles partial reads, pipelined requests, and persistent connections, enforcing header/body size limits, read timeouts, and path-traversal protection for static file serving.
-> - Benchmarked with `autocannon` at 200 concurrent connections, achieving **52,997 requests/second** with **5 ms p99 latency** and a **0% error rate**.
+The benchmark harness in `bench/bench.mjs` measures throughput and latency
+across concurrency levels and routes. See `results/benchmark.md` for the full
+table (throughput, p50/p99 latency, and errors across 10/100/200 connections
+on `/json` and `/static/index.html`).
